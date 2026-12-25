@@ -4,9 +4,12 @@ alias ..='cd ..' ...='cd ../..'
 alias reload='exec zsh'
 if (( $+commands[eza] )); then
   alias ls='eza --group-directories-first'
-  alias l='eza -a --icons --group-directories-first'
-  alias ll='eza -la --icons --git --group-directories-first'
-  alias lt='eza --tree --level=2 --icons'
+  # Icon cần Nerd Font: đặt DOTFILES_ICONS=1 trong ~/.zshenv.local để bật.
+  _icons=${DOTFILES_ICONS:+--icons}
+  alias l="eza -a $_icons --group-directories-first"
+  alias ll="eza -la $_icons --git --group-directories-first"
+  alias lt="eza --tree --level=2 $_icons"
+  unset _icons
 else
   alias l='ls -A' ll='ls -lAh'
 fi

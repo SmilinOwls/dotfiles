@@ -6,7 +6,7 @@ format = "$directory$git_branch$git_status$kubernetes$aws$gcloud$terraform$cmd_d
 truncation_length = 4
 
 [git_branch]
-format = "[$symbol$branch]($style) "
+format = "[$branch]($style) "
 
 # Luôn hiện context. Tên chứa "prod" có nền đỏ để tránh thao tác nhầm.
 [kubernetes]

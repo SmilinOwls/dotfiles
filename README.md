@@ -86,4 +86,4 @@ Nếu `docker compose` báo không tìm thấy, thêm vào `~/.docker/config.jso
 ## Ghi chú
 
 - conda chỉ được nạp khi gọi lần đầu và môi trường `base` không tự kích hoạt. Chạy `conda activate` khi cần.
-- Terminal cần dùng font **JetBrainsMono Nerd Font** để hiện đúng icon.
+- Mặc định không dùng icon nên chạy được với mọi font. Nếu terminal có Nerd Font, thêm `export DOTFILES_ICONS=1` vào `~/.zshenv.local` để `l`, `ll`, `lt` hiện icon.

@@ -11,10 +11,14 @@ _source_plugin() {
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[rbenv] )) && eval "$(rbenv init - zsh)"
 
-if (( $+commands[fzf] )); then
+# Chỉ nạp phím tắt fzf khi có terminal thật.
+if (( $+commands[fzf] )) && [[ -t 0 ]]; then
   export FZF_DEFAULT_OPTS='--height=40% --layout=reverse --border'
-  (( $+commands[fd] )) && export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
-  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  # Không đặt FZF_CTRL_T_COMMAND rỗng: fzf sẽ hiểu là tắt Ctrl-T.
+  if (( $+commands[fd] )); then
+    export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+    export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+  fi
   source <(fzf --zsh)
 fi
 

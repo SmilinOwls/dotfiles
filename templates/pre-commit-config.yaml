@@ -1,0 +1,37 @@
+# Chép thành .pre-commit-config.yaml trong dự án, rồi chạy:
+#   pre-commit install
+# Các hook "system" dùng công cụ đã cài từ Brewfile.
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks
+        language: system
+        entry: gitleaks git --pre-commit --staged --redact --no-banner
+        pass_filenames: false
+      - id: terraform-fmt
+        name: terraform fmt
+        language: system
+        entry: terraform fmt
+        files: \.tf(vars)?$
+      - id: shellcheck
+        name: shellcheck
+        language: system
+        entry: shellcheck
+        types: [shell]
+      - id: hadolint
+        name: hadolint
+        language: system
+        entry: hadolint
+        files: (^|/)Dockerfile
+      - id: yamllint
+        name: yamllint
+        language: system
+        entry: yamllint
+        types: [yaml]
+        exclude: /templates/  # template Helm không phải YAML thuần
+      - id: actionlint
+        name: actionlint
+        language: system
+        entry: actionlint
+        files: ^\.github/workflows/.*\.ya?ml$

@@ -1,0 +1,19 @@
+plugins:
+  # Shift-L trên pod: xem log bằng stern
+  stern:
+    shortCut: Shift-L
+    confirm: false
+    description: Logs (stern)
+    scopes: [pods]
+    command: stern
+    background: false
+    args: [--tail, "50", $NAME, -n, $NAMESPACE, --context, $CONTEXT]
+  # Shift-D trên pod: gắn container debug
+  debug:
+    shortCut: Shift-D
+    confirm: true
+    description: Debug (netshoot)
+    scopes: [pods]
+    command: kubectl
+    background: false
+    args: [debug, -it, $NAME, -n, $NAMESPACE, --context, $CONTEXT, --image=nicolaka/netshoot, --, bash]

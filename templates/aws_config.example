@@ -1,0 +1,17 @@
+# Chép vào ~/.aws/config. Dùng SSO để không phải lưu access key trên máy.
+[sso-session company]
+sso_start_url = https://example.awsapps.com/start
+sso_region = ap-southeast-1
+sso_registration_scopes = sso:account:access
+
+[profile dev]
+sso_session = company
+sso_account_id = 111111111111
+sso_role_name = Developer
+region = ap-southeast-1
+
+[profile prod]
+sso_session = company
+sso_account_id = 222222222222
+sso_role_name = ReadOnly
+region = ap-southeast-1

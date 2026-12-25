@@ -1,0 +1,6 @@
+# CLI của các cloud. Cài bằng: ./install.sh --cloud
+# Xoá dòng nào bạn không dùng (gcloud và azure khá nặng).
+brew "awscli"
+brew "azure-cli"
+cask "gcloud-cli"
+cask "session-manager-plugin"   # aws ssm start-session

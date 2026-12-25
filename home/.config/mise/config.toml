@@ -1,0 +1,8 @@
+# Mặc định toàn máy. Mỗi dự án nên ghim phiên bản riêng, ví dụ: mise use terraform@1.9
+[tools]
+terraform = "latest"
+tflint = "latest"
+
+[settings]
+# mise vẫn đọc được .tool-versions của asdf.
+experimental = false

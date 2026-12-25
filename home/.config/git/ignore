@@ -1,0 +1,14 @@
+.DS_Store
+*.swp
+.idea/
+
+# Dễ chứa secret, không bao giờ nên commit
+.env
+.env.local
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+.terraform/
+kubeconfig
+*.kubeconfig

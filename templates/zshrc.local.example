@@ -1,0 +1,4 @@
+# Chép thành ~/.zshrc.local. Không commit file này.
+# export KUBECONFIG="$HOME/.kube/config:$HOME/.kube/staging"
+# export AWS_PROFILE=dev
+# alias vpn='...'

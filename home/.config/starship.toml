@@ -1,0 +1,33 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+command_timeout = 1000
+format = "$directory$git_branch$git_status$kubernetes$aws$gcloud$terraform$cmd_duration$line_break$jobs$character"
+
+[directory]
+truncation_length = 4
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+
+# Luôn hiện context. Tên chứa "prod" có nền đỏ để tránh thao tác nhầm.
+[kubernetes]
+disabled = false
+format = '[⎈ $context(\($namespace\))]($style) '
+style = "cyan"
+
+[[kubernetes.contexts]]
+context_pattern = ".*prod.*"
+style = "bold white bg:red"
+
+[aws]
+format = '[aws:$profile(\($region\))]($style) '
+style = "yellow"
+
+[gcloud]
+disabled = true
+
+[terraform]
+format = "[tf:$workspace]($style) "
+
+[cmd_duration]
+min_time = 3000
+format = "[$duration]($style) "

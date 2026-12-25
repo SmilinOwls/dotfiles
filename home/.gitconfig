@@ -1,0 +1,42 @@
+# Danh tính và cấu hình riêng nằm ở ~/.gitconfig.local (được include ở cuối file).
+[core]
+	editor = nvim
+	autocrlf = input
+	# Dùng delta nếu có, không thì less.
+	pager = "if command -v delta >/dev/null; then delta; else less -FRX; fi"
+[interactive]
+	diffFilter = "if command -v delta >/dev/null; then delta --color-only; else cat; fi"
+[delta]
+	navigate = true
+	line-numbers = true
+[user]
+	useConfigOnly = true
+[init]
+	defaultBranch = main
+[pull]
+	ff = only
+[push]
+	default = simple
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+[diff]
+	algorithm = histogram
+	colorMoved = default
+[alias]
+	st = status
+	co = checkout
+	br = branch
+	cm = commit -m
+	lg = log --oneline --graph --decorate --all
+	last = log -1 --stat
+	unstage = restore --staged
+	amend = commit --amend --no-edit
+[include]
+	path = ~/.gitconfig.local
